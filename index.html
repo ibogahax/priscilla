@@ -404,7 +404,7 @@ var EMAILS = {
  {from:"Facilities",date:"May 2004",subj:"Office too cold (Thermostat Ticket #1994-001)",body:"The office is now too cold. The thermostat has been adjusted by, at last count, everyone.\n\nTicket status remains: UNRESOLVED SINCE 1994. Priscilla has brought in a blanket for the person who filed it. The blanket is not a solution, but it is the closest anyone has come."},
  {from:"IT Department",date:"Sep 2005",subj:"Adobe update requires restart",body:"The Adobe update requires a restart. The restart requires an update. The update requires Adobe.\n\nEstimated completion: eventually. Priscilla has updated the shared computers one by one so nobody loses work. This was not her job. It has never stopped her before."},
  {from:"Reply-All Incident Report",date:"Feb 2006",subj:"RE: RE: RE: Please remove me",body:"212 people have now replied-all asking to be removed from this list, thereby ensuring the list reaches everyone, forever.\n\nPriscilla, who was never on the list, has drafted the 'How Reply All Works' explainer. It has been sent to the list. Using reply all. She knew. She did it anyway. Legend.",tag:"replyall"},
- {from:"Printer, 3rd Floor",date:"Aug 2007",subj:"400 copies of a lunch menu",body:"Someone printed 400 copies of a lunch menu from 2005. The menu is for a restaurant that has closed.\n\nPriscilla stopped the print job, saved the paper, and left a note: 'The printer believes in you. Please believe in the preview button.'"},
+ {from:"Printer, 8th Floor",date:"Aug 2007",subj:"400 copies of a lunch menu",body:"Someone printed 400 copies of a lunch menu from 2005. The menu is for a restaurant that has closed.\n\nPriscilla stopped the print job, saved the paper, and left a note: 'The printer believes in you. Please believe in the preview button.'"},
  {from:"Security Office",date:"Apr 2008",subj:"New password rules",body:"Passwords must now contain: 8 characters, one number, one symbol, and no repeating hope.\n\nPriscilla has helped 34 people reset theirs this month alone. She does not sigh. We checked. Not once.",tag:"password"},
  {from:"Training Office",date:"Oct 2009",subj:"Mandatory training is due (again)",body:"Your mandatory training is due. It was also due last quarter. It will be due next quarter. This is not a glitch; this is a lifestyle.\n\nPriscilla completed hers early and walked three coworkers through the quiz. The quiz had a question about the quiz. She got that one right too."}
 ],
@@ -537,7 +537,7 @@ var APPS = [
  {id:"facilities", label:"Facilities Tickets", icon:"ticket"},
  {id:"work", label:"Work.exe", icon:"crash"},
  {id:"achievements", label:"Achievement Center", icon:"trophy"},
- {id:"printer", label:"Printer (3rd Floor)", icon:"printer"}
+ {id:"printer", label:"Printer (8th Floor)", icon:"printer"}
 ];
 function appLabel(a){
   if(a.dyn==="browser") return era().browser;
@@ -887,7 +887,7 @@ function vPrinter(){
     "The printer has printed! A test page reading: 'CONGRATULATIONS ON 41 YEARS — PRINTER WHISPERER STATUS: CONFIRMED.' The jam, mysteriously, has cleared. It will return Monday. But Priscilla won't have to."
   ];
   var i = Math.min(state.printerClicks-1, 2);
-  return "<h3>Printer — 3rd Floor</h3><p>"+msgs[Math.max(i,0)]+"</p>"+
+  return "<h3>Printer — 8th Floor</h3><p>"+msgs[Math.max(i,0)]+"</p>"+
   "<p style='font-size:13px;color:#555'>Times consulted this visit: "+state.printerClicks+". The printer is a running joke in every decade: toner, cloud, Wi-Fi — the jam abides. Click the desktop printer icon again… some legends say three visits earn a badge.</p>";
 }
 
