@@ -7,11 +7,6 @@
 <link rel="icon" href="data:," />
 <title>Priscilla's Career Desktop</title>
 <style>
-/* ============================================================
-   A playable Windows-style career tribute
-   Single file. No external dependencies. All retiree-specific
-   content lives in the CONFIG object at the top of the script.
-   ============================================================ */
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;font-family:Tahoma,"Segoe UI",Verdana,Arial,sans-serif;overflow:hidden;background:#000}
@@ -19,7 +14,6 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
 :focus-visible{outline:3px solid #ffb900;outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- Era theme variables (switched by body[data-era]) ---------- */
 body[data-era="95"]{
   --wall:radial-gradient(ellipse at 30% 20%,#0a9090 0%,#008080 55%,#006b6b 100%);
   --win-bg:#c0c0c0;--win-text:#000;--title-bg:linear-gradient(90deg,#000080,#1084d0);--title-text:#fff;
@@ -27,7 +21,6 @@ body[data-era="95"]{
   --bevel-light:#fff;--bevel-mid:#dfdfdf;--bevel-dark:#808080;--bevel-black:#000;
   --taskbar:#c0c0c0;--taskbar-text:#000;--content-bg:#fff;--content-text:#000;
   --accent:#000080;--radius:0px;--win-shadow:4px 4px 0 rgba(0,0,0,.35);
-  --start-label:"Start";--font-ui:Tahoma,Verdana,sans-serif;
 }
 body[data-era="xp"]{
   --wall:linear-gradient(180deg,#3a7bd5 0%,#5b9bd5 34%,#7ec850 34.2%,#5da244 60%,#3f7d33 100%);
@@ -54,7 +47,6 @@ body[data-era="11"]{
   --accent:#0067c0;--radius:10px;--win-shadow:0 14px 44px rgba(0,0,0,.35);
 }
 
-/* ---------- Boot / upgrade / shutdown overlays ---------- */
 .overlay{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
 #boot{background:#000;color:#c8c8c8;font-family:"Courier New",monospace}
 .boot-box{max-width:560px;width:100%}
@@ -85,17 +77,14 @@ body[data-era="11"]{
 #backToDesk{background:none;border:1px solid #666;color:#ccc;padding:8px 16px;border-radius:4px;margin-top:16px;font-size:13px}
 .hidden{display:none !important}
 
-/* ---------- Desktop ---------- */
 #desktop{position:fixed;inset:0;background:var(--wall);transition:background .6s}
 #iconGrid{position:absolute;top:10px;left:10px;bottom:64px;display:flex;flex-direction:column;flex-wrap:wrap;gap:6px;align-content:flex-start;padding:4px}
 .dicon{display:flex;flex-direction:column;align-items:center;gap:5px;width:96px;padding:9px 4px 7px;background:transparent;border:1px dotted transparent;border-radius:6px;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.8);font-size:12px;line-height:1.25;text-align:center}
 .dicon:hover,.dicon:focus-visible{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5)}
 .dicon .glyph{width:44px;height:44px;display:grid;place-items:center;filter:drop-shadow(2px 2px 2px rgba(0,0,0,.4))}
 .dicon .glyph svg{width:42px;height:42px}
-.dicon.sel{background:rgba(30,90,200,.45);border-color:#fff}
 body[data-era="10"] .dicon,body[data-era="11"] .dicon{text-shadow:1px 1px 3px rgba(0,0,0,.9)}
 
-/* ---------- Windows ---------- */
 #winLayer{position:absolute;inset:0;bottom:52px;pointer-events:none}
 .win{position:absolute;pointer-events:auto;background:var(--win-bg);color:var(--win-text);border-radius:var(--radius);box-shadow:var(--win-shadow);display:flex;flex-direction:column;min-width:280px;max-width:calc(100vw - 12px);overflow:hidden;border:1px solid var(--bevel-black)}
 body[data-era="95"] .win{border:2px solid;border-color:var(--bevel-light) var(--bevel-black) var(--bevel-black) var(--bevel-light);box-shadow:inset -1px -1px var(--bevel-dark),inset 1px 1px var(--bevel-mid)}
@@ -114,13 +103,11 @@ body[data-era="95"] .titlebar button{border:2px solid;border-color:var(--bevel-l
 .winbody li{margin-bottom:5px}
 .win.maxed{top:0 !important;left:0 !important;width:100% !important;height:100% !important}
 
-/* beveled Win95-style button */
 .btn{background:var(--face);color:var(--face-text);border:1px solid var(--bevel-dark);padding:8px 16px;font-size:14px;border-radius:4px}
 body[data-era="95"] .btn,body[data-era="xp"] .btn{border:2px solid;border-color:var(--bevel-light) var(--bevel-black) var(--bevel-black) var(--bevel-light)}
 .btn:active{transform:translateY(1px)}
 .btn.primary{font-weight:700}
 
-/* Email client */
 .mail-wrap{display:flex;gap:0;min-height:280px}
 .mail-list{flex:0 0 44%;border-right:1px solid #ccc;overflow:auto;max-height:52vh;padding:0;margin:-14px 0 -14px -16px}
 .mail-list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e3e3e3;padding:10px 12px;min-height:44px}
@@ -135,14 +122,12 @@ body[data-era="95"] .btn,body[data-era="xp"] .btn{border:2px solid;border-color:
 .mail-read .meta{font-size:12.5px;color:#666;border-bottom:1px solid #ddd;padding-bottom:8px;margin-bottom:10px}
 @media(max-width:640px){.mail-wrap{flex-direction:column}.mail-list{flex:none;max-height:180px;border-right:0;border-bottom:1px solid #ccc;margin:-14px -16px 0;width:calc(100% + 32px)}.mail-read{padding:10px 0 0;max-height:44vh}}
 
-/* Goodbyes (Notepad style) */
 .notepad{font-family:"Courier New",monospace;font-size:14px}
 .gb-item{border:1px solid #bbb;background:#fffef5;padding:10px 12px;margin-bottom:10px;border-radius:2px;cursor:pointer;text-align:left;width:100%;color:#111}
 .gb-item .who{font-weight:700}
 .gb-item .read-tag{font-size:11px;color:#2e7d32;font-weight:700}
 .gb-item.read{opacity:.82}
 
-/* Memory Lane timeline */
 .tl{position:relative;padding-left:26px}
 .tl:before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:3px;background:linear-gradient(180deg,#000080,#0078d4,#7ee787);border-radius:2px}
 .tl-item{position:relative;margin-bottom:16px}
@@ -153,7 +138,6 @@ body[data-era="95"] .btn,body[data-era="xp"] .btn{border:2px solid;border-color:
 .tl-scene{margin-top:8px;border-radius:8px;padding:12px 14px;color:#fff;font-size:13px;background:linear-gradient(135deg,#35507a,#6b8fc4)}
 .tl-scene b{display:block;font-size:14px;margin-bottom:2px}
 
-/* Achievements */
 .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .ach{border:1px solid #bbb;border-radius:8px;padding:12px;text-align:center;background:#fafafa;color:#111}
 .ach .medal{width:46px;height:46px;margin:0 auto 8px}
@@ -162,21 +146,18 @@ body[data-era="95"] .btn,body[data-era="xp"] .btn{border:2px solid;border-color:
 .ach .adesc{font-size:12px;color:#555;margin-top:3px}
 .ach .aun{font-size:11px;color:#2e7d32;font-weight:700;margin-top:4px}
 
-/* Browser mock */
 .browser-bar{display:flex;gap:8px;margin-bottom:10px}
 .browser-bar input{flex:1;padding:9px 10px;border:1px solid #aaa;border-radius:20px;font-size:13.5px;min-height:38px}
 .browser-page{border:1px solid #ddd;border-radius:8px;overflow:hidden}
 .browser-page .bp-head{padding:16px;color:#fff}
 .browser-page .bp-body{padding:14px 16px}
 
-/* Facilities tickets */
 .ticket{border:1px solid #bbb;border-left:6px solid #d32f2f;border-radius:6px;padding:10px 12px;margin-bottom:10px;background:#fff;color:#111}
 .ticket.now{border-left-color:#ffb900;background:#fffbe8}
 .ticket .tid{font-size:11.5px;color:#777;font-weight:700}
 .ticket .tstat{display:inline-block;background:#d32f2f;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-top:4px}
 .ticket .tstat.warn{background:#ef6c00}
 
-/* Helper (Clippy successor) */
 #helper{position:absolute;right:14px;bottom:66px;width:230px;z-index:900}
 #helper .bubble{background:#ffffe1;border:1px solid #7a7a52;border-radius:10px;padding:12px 13px;font-size:13.5px;line-height:1.45;color:#111;box-shadow:0 6px 18px rgba(0,0,0,.3);position:relative}
 body[data-era="11"] #helper .bubble,body[data-era="10"] #helper .bubble{background:#fff;border-color:#ccc;border-radius:14px}
@@ -187,14 +168,12 @@ body[data-era="11"] #helper .bubble,body[data-era="10"] #helper .bubble{backgrou
 #helper .avatar{display:flex;justify-content:flex-end;margin-top:10px;padding-right:16px}
 #helper .avatar svg{width:58px;height:58px;filter:drop-shadow(2px 3px 3px rgba(0,0,0,.35))}
 
-/* Toasts */
 #toasts{position:absolute;right:12px;top:12px;z-index:1500;display:flex;flex-direction:column;gap:8px;max-width:min(330px,86vw)}
 .toast{background:#ffffe1;color:#111;border:1px solid #888;border-radius:8px;padding:11px 13px;font-size:13.5px;box-shadow:0 8px 22px rgba(0,0,0,.35);animation:tin .3s ease}
 body[data-era="10"] .toast,body[data-era="11"] .toast{background:#fff}
 .toast b{display:block;margin-bottom:2px}
 @keyframes tin{from{transform:translateX(20px);opacity:0}to{transform:none;opacity:1}}
 
-/* Taskbar + Start */
 #taskbar{position:absolute;left:0;right:0;bottom:0;height:52px;background:var(--taskbar);color:var(--taskbar-text);display:flex;align-items:center;gap:8px;padding:6px 8px;z-index:1200;box-shadow:0 -1px 6px rgba(0,0,0,.35)}
 body[data-era="95"] #taskbar{border-top:2px solid #dfdfdf}
 #startBtn{display:flex;align-items:center;gap:7px;font-weight:800;font-size:15px;padding:8px 16px;border-radius:6px;background:var(--face);color:var(--face-text);border:1px solid rgba(0,0,0,.3)}
@@ -207,7 +186,7 @@ body[data-era="10"] #startBtn,body[data-era="11"] #startBtn{background:transpare
 .tbtn.active{background:rgba(255,255,255,.35);font-weight:700;color:var(--taskbar-text)}
 #ttBtn{background:#ffb900;color:#111;font-weight:800;border:0;border-radius:6px;padding:9px 14px;font-size:13.5px;white-space:nowrap}
 #clock{text-align:right;font-size:12.5px;line-height:1.3;padding:0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
-#startMenu{position:absolute;left:8px;bottom:58px;width:min(320px,92vw);background:var(--win-bg);color:var(--win-text);border-radius:10px;box-shadow:0 14px 44px rgba(0,0,0,.5);z-index:1300;overflow:hidden;border:1px solid var(--bevel-black)}
+#startMenu{position:absolute;left:8px;bottom:58px;width:min(320px,92vw);max-height:calc(100% - 70px);overflow:auto;background:var(--win-bg);color:var(--win-text);border-radius:10px;box-shadow:0 14px 44px rgba(0,0,0,.5);z-index:1300;border:1px solid var(--bevel-black)}
 #startMenu .sm-head{padding:14px 16px;background:var(--title-bg);color:var(--title-text)}
 #startMenu .sm-head b{font-size:16px;display:block}
 #startMenu .sm-head span{font-size:12.5px;opacity:.85}
@@ -217,8 +196,6 @@ body[data-era="10"] #startBtn,body[data-era="11"] #startBtn{background:transpare
 #startMenu .sm-foot{border-top:1px solid #aaa;padding:6px}
 #shutdownBtn{color:#b71c1c !important;font-weight:700}
 
-.progress-line{height:14px;background:#e0e0e0;border-radius:7px;overflow:hidden;margin:8px 0}
-.progress-line i{display:block;height:100%;background:#2e7d32;width:0;transition:width .4s}
 .kbd-hint{font-size:12px;color:#666;margin-top:10px}
 .tag{display:inline-block;background:#e3f0ff;color:#0b4a8a;font-size:11px;font-weight:700;border-radius:9px;padding:2px 8px;margin-right:5px}
 @media(max-width:640px){
@@ -234,7 +211,6 @@ body[data-era="10"] #startBtn,body[data-era="11"] #startBtn{background:transpare
 </head>
 <body data-era="95">
 
-<!-- ================= BOOT SEQUENCE ================= -->
 <div id="boot" class="overlay" role="dialog" aria-label="Startup sequence">
   <div class="boot-box">
     <h1>Retirement 2026</h1>
@@ -245,7 +221,6 @@ body[data-era="10"] #startBtn,body[data-era="11"] #startBtn{background:transpare
   </div>
 </div>
 
-<!-- ================= UPGRADE OVERLAY ================= -->
 <div id="upgrade" class="overlay hidden" role="dialog" aria-label="Upgrading">
   <p class="big" id="upTitle">Upgrading&hellip;</p>
   <p class="small" id="upSub">Please do not turn off Priscilla. She is doing great.</p>
@@ -254,7 +229,6 @@ body[data-era="10"] #startBtn,body[data-era="11"] #startBtn{background:transpare
   <p class="tip" id="upTip"></p>
 </div>
 
-<!-- ================= SHUTDOWN FINALE ================= -->
 <div id="shutdownScr" class="overlay hidden" role="dialog" aria-label="Shutdown">
   <div id="sdProgress" class="hidden" style="width:min(480px,88vw)">
     <p class="syslabel">SHUTTING DOWN</p>
@@ -282,7 +256,6 @@ body[data-era="10"] #startBtn,body[data-era="11"] #startBtn{background:transpare
   </div>
 </div>
 
-<!-- ================= DESKTOP ================= -->
 <div id="desktop" class="hidden">
   <div id="iconGrid" role="list" aria-label="Desktop icons"></div>
   <div id="winLayer"></div>
@@ -318,24 +291,16 @@ body[data-era="10"] #startBtn,body[data-era="11"] #startBtn{background:transpare
 </div>
 
 <script>
-/* ================================================================
-   CONFIG — everything retiree-specific lives here.
-   To reuse Retirement 95 for another retiree, edit ONLY this
-   object (and the EMAILS / GOODBYES / TIMELINE data below it).
-   ================================================================ */
 var CONFIG = {
   retiree: "Priscilla",
   org: "Bureau of Justice Statistics",
   orgShort: "BJS",
   yearsLabel: "1985–2026",
-  yearsCount: "41 years",           // as celebrated by her coworkers
-  careerSpan: "forty-one years",         // wording used in shutdown message
+  yearsCount: "41 years",
+  careerSpan: "forty-one years",
   desktopTitle: "Priscilla's Desktop"
 };
 
-/* ---------------- Era definitions ----------------
-   Each era restyles the whole OS: theme (via body[data-era]),
-   browser name, email client name, museum object, helper.   */
 var ERAS = [
   { id:"95", label:"1990s", os:"Windows 95", browser:"Netscape Navigator", email:"GroupWise",
     museum:"Fax Machine", helper:"Clippy",
@@ -355,7 +320,6 @@ var ERAS = [
     upTip:"Now with 100% more rounded corners and an AI that attends meetings so you don't have to." }
 ];
 
-/* ---------------- Helper dialogue (evolves by era) ---------------- */
 var HELPER_LINES = {
   "95": [
     "Hi! I'm Clippy. It looks like you're exploring a legendary career. Would you like help applauding?",
@@ -383,8 +347,6 @@ var HELPER_LINES = {
   ]
 };
 
-/* ---------------- Email comedy: 9 per era ----------------
-   tag values drive achievements: "replyall", "password".     */
 var EMAILS = {
 "95":[
  {from:"Office Manager",date:"Mar 1995",subj:"URGENT: The Internet",body:"Whoever is using the Internet, please disconnect. The Director needs the phone line.\n\nThe Internet will still be there tomorrow. The Director's call will not.\n\nThank you to Priscilla, who has drawn a schedule for sharing the one modem. It is color-coded. Of course it is."},
@@ -431,8 +393,6 @@ var EMAILS = {
  {from:"The Whole Team",date:"Jan 2026",subj:"Priscilla — a small request",body:"An AI offered to write our farewell messages for you. We declined. Some things a summary can't do.\n\nForty-one years of showing up, fixing, teaching, and knowing where everything is — and more importantly, where everyone is. The goodbyes in Goodbyes.txt are ours, typed by humans, with feeling.\n\nDon't be a stranger. The thermostat ticket, however, is yours to keep. It's tradition."}
 ]};
 
-/* ---------------- Goodbyes.txt — farewell messages ----------------
-   Reading every one unlocks the hidden "Office Historian".  */
 var GOODBYES = [
  {who:"The Web Team",text:"You were one of the four pioneers who got our website up and running — back when 'the website' was a radical idea and the modem screamed about it. Every page since stands on that work. Happy retirement, pioneer."},
  {who:"Publications Unit",text:"You trained this whole unit on publication layout, one patient walkthrough at a time. Our reports look professional because you made us look professional. We will keep your style guide — and your standards."},
@@ -444,20 +404,18 @@ var GOODBYES = [
  {who:"Everyone Who Ever Asked 'Quick Question…'",text:"Your answer was never just an answer — it was the fix, the explanation, and the offer to help next time. There will be no replacing that. There will only be us, saying 'Priscilla would know,' and smiling. Enjoy every minute, friend."}
 ];
 
-/* ---------------- Memory Lane timeline (real career highlights) ---------------- */
 var TIMELINE = [
- {year:"1985",title:"A career begins at BJS",text:"Priscilla joins the Bureau of Justice Statistics. The office runs on typewriters, carbon paper, and people who know things. She quickly becomes one of the people who know things.",scene:"ERA: PAPER","sceneText":"Filing cabinets: full. Expertise: loading."},
- {year:"Jan 1991",title:"Employee of the Month",text:"Named Employee of the Month back when they were doing that — January 1991. The first of many times the organization said out loud what everyone already knew.",scene:"AWARD #1","sceneText":"Employee of the Month — the plaque era begins."},
- {year:"Mid-1990s",title:"One of four website pioneers",text:"One of the 4 pioneers who got the BJS website up and running — and received an award for it. The site has been rebuilt many times since. The pioneering only had to happen once, and she was there.",scene:"DIAL-UP DAYS","sceneText":"Four pioneers. One modem. Infinite patience."},
- {year:"1997",title:"AAG Award",text:"Receives the Assistant Attorney General (AAG) Award — formal recognition of the work her coworkers had been benefiting from for years.",scene:"AAG AWARD","sceneText":"1997 — the first AAG Award."},
- {year:"2000",title:"Y2K: Nothing happened (you're welcome)",text:"The clocks rolled over and the systems held — thanks in part to the people who tested everything twice. Priscilla was one of those people. The typewriters never got their revenge.",scene:"Y2K SURVIVED","sceneText":"All systems nominal. All heroes modest."},
- {year:"2015",title:"Second AAG Award",text:"Receives a second AAG Award, this time as part of a group — fitting, since so much of her career was making whole groups succeed.",scene:"AAG AWARD ×2","sceneText":"2015 — honored again, together this time."},
- {year:"The 2010s",title:"Every hat in the building",text:"Web Content Management. Marketing Strategist. Online Publications Designer. Communications/Digital Strategist. SharePoint and Taxonomy Management. User Experience. Drupal Certified. Contracting Officer's Representative (FAC-COR). 508 Specialist. Groups from the Communication Working Group to OJP-Strategic Communication, OJP-OAAM Monitoring, JMD-OCIO-DOJ-CS Community of Practice, and BJS Web Strategy counted on her.",scene:"ONE PERSON, MANY HATS","sceneText":"All of them fit. All of them helped."},
- {year:"2026",title:"The webinar era — and a grand finale",text:"Created and cohosted all BJS webinars in 2026, and trained her unit on publication layout — teaching, as always, right up to the finish line.",scene:"FINAL SEASON","sceneText":"Still teaching. Still cohosting. Still essential."},
- {year:"2026",title:"Retirement: Mission Complete",text:"Forty-one years of public service at the U.S. Department of Justice. The desktop may shut down, but what she built — the website, the standards, the webinars, the people she trained — keeps running.",scene:"MISSION COMPLETE","sceneText":"It is now safe to enjoy retirement."}
+ {year:"1985",title:"A career begins at BJS",text:"Priscilla joins the Bureau of Justice Statistics. The office runs on typewriters, carbon paper, and people who know things. She quickly becomes one of the people who know things.",scene:"ERA: PAPER",sceneText:"Filing cabinets: full. Expertise: loading."},
+ {year:"Jan 1991",title:"Employee of the Month",text:"Named Employee of the Month back when they were doing that — January 1991. The first of many times the organization said out loud what everyone already knew.",scene:"AWARD #1",sceneText:"Employee of the Month — the plaque era begins."},
+ {year:"Mid-1990s",title:"One of four website pioneers",text:"One of the 4 pioneers who got the BJS website up and running — and received an award for it. The site has been rebuilt many times since. The pioneering only had to happen once, and she was there.",scene:"DIAL-UP DAYS",sceneText:"Four pioneers. One modem. Infinite patience."},
+ {year:"1997",title:"AAG Award",text:"Receives the Assistant Attorney General (AAG) Award — formal recognition of the work her coworkers had been benefiting from for years.",scene:"AAG AWARD",sceneText:"1997 — the first AAG Award."},
+ {year:"2000",title:"Y2K: Nothing happened (you're welcome)",text:"The clocks rolled over and the systems held — thanks in part to the people who tested everything twice. Priscilla was one of those people. The typewriters never got their revenge.",scene:"Y2K SURVIVED",sceneText:"All systems nominal. All heroes modest."},
+ {year:"2015",title:"Second AAG Award",text:"Receives a second AAG Award, this time as part of a group — fitting, since so much of her career was making whole groups succeed.",scene:"AAG AWARD ×2",sceneText:"2015 — honored again, together this time."},
+ {year:"The 2010s",title:"Every hat in the building",text:"Web Content Management. Marketing Strategist. Online Publications Designer. Communications/Digital Strategist. SharePoint and Taxonomy Management. User Experience. Drupal Certified. Contracting Officer's Representative (FAC-COR). 508 Specialist. Groups from the Communication Working Group to OJP-Strategic Communication, OJP-OAAM Monitoring, JMD-OCIO-DOJ-CS Community of Practice, and BJS Web Strategy counted on her.",scene:"ONE PERSON, MANY HATS",sceneText:"All of them fit. All of them helped."},
+ {year:"2026",title:"The webinar era — and a grand finale",text:"Created and cohosted all BJS webinars in 2026, and trained her unit on publication layout — teaching, as always, right up to the finish line.",scene:"FINAL SEASON",sceneText:"Still teaching. Still cohosting. Still essential."},
+ {year:"2026",title:"Retirement: Mission Complete",text:"Forty-one years of public service at the U.S. Department of Justice. The desktop may shut down, but what she built — the website, the standards, the webinars, the people she trained — keeps running.",scene:"MISSION COMPLETE",sceneText:"It is now safe to enjoy retirement."}
 ];
 
-/* ---------------- Achievements ---------------- */
 var ACHIEVEMENTS = [
  {id:"career",icon:"trophy",name:"Keeper of Institutional Knowledge",desc:"Open My Career. She knows where everything is — including this badge."},
  {id:"y2k",icon:"floppy",name:"Y2K Veteran",desc:"Open the 1990s browser. The world didn't end. You're welcome."},
@@ -466,10 +424,9 @@ var ACHIEVEMENTS = [
  {id:"meetings",icon:"calendar",name:"Meeting Endurance Champion",desc:"Open Memory Lane — the longest meeting of all: a career retrospective."},
  {id:"forms",icon:"form",name:"Government Form Master",desc:"Visit all 4 decades with Time Travel. Form R-95 approved in quadruplicate."},
  {id:"historian",icon:"book",name:"Office Historian",desc:"HIDDEN: Read every message in Goodbyes.txt."},
- {id:"printer",icon:"printer",name:"Printer Whisperer",desc:"HIDDEN: Click the desktop printer 3 times. It only ever listened to her."}
+ {id:"printer",icon:"printer",name:"Printer Whisperer",desc:"HIDDEN: Open the desktop printer 3 times. It only ever listened to her."}
 ];
 
-/* Museum copy per era */
 var MUSEUM = {
  "95":{obj:"The Fax Machine",story:"It beeped, it screeched, it sent one page at a time into the world. When it jammed before a deadline, one person could coax it back to life."},
  "xp":{obj:"The BlackBerry",story:"Tiny keyboard, mighty confidence. Executives felt unstoppable; inboxes felt otherwise. One person taught the whole office how to actually use it."},
@@ -477,25 +434,21 @@ var MUSEUM = {
  "11":{obj:"The AI Assistant",story:"It drafts, summarizes, and answers in seconds. It learned from the best documentation in the building — most of it written or fixed by one person."}
 };
 
-/* ================================================================
-   STATE — in-memory only, for this session.
-   ================================================================ */
 var state = {
   eraIdx: 0,
   zTop: 100,
-  openWins: {},          // appId -> window element
-  unlocked: {},          // achievementId -> true
-  readEmails: {},        // "eraIdx:index" -> true
+  openWins: {},
+  unlocked: {},
+  readEmails: {},
   replyAllRead: 0,
   passwordRead: 0,
-  readGoodbyes: {},      // index -> true
+  readGoodbyes: {},
   printerClicks: 0,
   erasVisited: {0:true},
   helperIdx: 0
 };
 function era(){ return ERAS[state.eraIdx]; }
 
-/* ---------------- Inline SVG icons (drawn, not emoji) ---------------- */
 function svgIcon(kind){
   var c = {
     folder:'<rect x="3" y="8" width="38" height="28" rx="3" fill="#f7c948"/><path d="M3 12l4-6h13l4 6z" fill="#ffe08a"/>',
@@ -509,6 +462,7 @@ function svgIcon(kind){
     crash:'<rect x="7" y="7" width="30" height="30" rx="5" fill="#d64545"/><path d="M15 15l14 14M29 15L15 29" stroke="#fff" stroke-width="4.4"/>',
     trophy:'<path d="M13 5h18v9a9 9 0 0 1-18 0z" fill="#f7c948"/><path d="M13 9H6a7 7 0 0 0 8 7M31 9h7a7 7 0 0 1-8 7" stroke="#d99a16" stroke-width="3" fill="none"/><rect x="19" y="24" width="6" height="6" fill="#b97f10"/><rect x="13" y="32" width="18" height="5" rx="1" fill="#8a6d3b"/>',
     printer:'<rect x="11" y="4" width="22" height="9" fill="#e8eef4"/><rect x="6" y="12" width="32" height="15" rx="3" fill="#5b7186"/><rect x="12" y="22" width="20" height="15" fill="#fff" stroke="#999"/><path d="M15 28h14M15 32h10" stroke="#c33" stroke-width="2"/>',
+    fax:'<rect x="8" y="14" width="28" height="20" rx="3" fill="#d9d9d9" stroke="#777"/><rect x="13" y="5" width="18" height="11" fill="#fff" stroke="#999"/><rect x="13" y="26" width="18" height="12" fill="#fff" stroke="#999"/><path d="M16 30h12M16 34h8" stroke="#333" stroke-width="1.8"/><circle cx="31" cy="20" r="2" fill="#2ea043"/>',
     time:'<circle cx="22" cy="22" r="17" fill="#fff" stroke="#345"/><path d="M22 12v10l8 5" stroke="#345" stroke-width="3" fill="none"/><path d="M6 8l4 4M38 8l-4 4" stroke="#f7c948" stroke-width="3.4"/>',
     clippy:'<path d="M15 36V16a7 7 0 0 1 14 0v12a5 5 0 0 1-10 0V17" stroke="#8a8f98" stroke-width="4" fill="none"/><circle cx="17" cy="11" r="2.6" fill="#111"/><circle cx="27" cy="11" r="2.6" fill="#111"/>',
     cat:'<circle cx="22" cy="25" r="12" fill="#e8a34c"/><path d="M12 18l-2-8 8 4M32 18l2-8-8 4" fill="#e8a34c"/><circle cx="18" cy="24" r="1.8" fill="#111"/><circle cx="26" cy="24" r="1.8" fill="#111"/><path d="M19 30q3 2 6 0" stroke="#111" stroke-width="1.8" fill="none"/>',
@@ -525,20 +479,28 @@ function helperAvatarSVG(){
   return svgIcon("sparkle");
 }
 
-/* ---------------- Desktop icons ---------------- */
+/* ---------------- Apps ----------------
+   from = first era index where the icon appears
+   (0 = 1990s first screen, 1 = 2000s and later). */
 var APPS = [
- {id:"career", label:"My Career", icon:"folder"},
- {id:"goodbyes", label:"Goodbyes.txt", icon:"note"},
- {id:"memory", label:"Memory Lane", icon:"road"},
- {id:"recycle", label:"Recycle Bin", icon:"bin"},
- {id:"browser", label:"Browser", icon:"globe", dyn:"browser"},
- {id:"email", label:"Email", icon:"mail", dyn:"email"},
- {id:"museum", label:"Technology Museum", icon:"museum", dyn:"museum"},
- {id:"facilities", label:"Facilities Tickets", icon:"ticket"},
- {id:"work", label:"Work.exe", icon:"crash"},
- {id:"achievements", label:"Achievement Center", icon:"trophy"},
- {id:"printer", label:"Printer (8th Floor)", icon:"printer"}
+ {id:"recycle", label:"Recycle Bin", icon:"bin", from:0},
+ {id:"achievements", label:"Achievement Center", icon:"trophy", from:0},
+ {id:"browser", label:"Browser", icon:"globe", dyn:"browser", from:0},
+ {id:"fax", label:"Fax.exe", icon:"fax", from:0},
+ {id:"printer", label:"Printer (8th Floor)", icon:"printer", from:0},
+ {id:"email", label:"Email", icon:"mail", dyn:"email", from:0},
+ {id:"howpc", label:"HowThisPCworks.txt", icon:"note", from:0},
+
+ {id:"career", label:"My Career", icon:"folder", from:1},
+ {id:"goodbyes", label:"Goodbyes.txt", icon:"note", from:1},
+ {id:"memory", label:"Memory Lane", icon:"road", from:1},
+ {id:"museum", label:"Technology Museum", icon:"museum", dyn:"museum", from:1},
+ {id:"facilities", label:"Facilities Tickets", icon:"ticket", from:1},
+ {id:"work", label:"Work.exe", icon:"crash", from:1}
 ];
+function visibleApps(){
+  return APPS.filter(function(a){ return a.from <= state.eraIdx; });
+}
 function appLabel(a){
   if(a.dyn==="browser") return era().browser;
   if(a.dyn==="email") return era().email;
@@ -550,13 +512,14 @@ function appTitle(a){
   if(a.id==="email") return era().email+" — Inbox";
   if(a.id==="museum") return "Technology Museum — "+era().museum;
   if(a.id==="goodbyes") return "Goodbyes.txt — Notepad";
+  if(a.id==="howpc") return "HowThisPCworks.txt — Notepad";
   if(a.id==="work") return "Work.exe";
   return a.label;
 }
 function renderIcons(){
   var g = document.getElementById("iconGrid");
   g.innerHTML = "";
-  APPS.forEach(function(a){
+  visibleApps().forEach(function(a){
     var b = document.createElement("button");
     b.type="button"; b.className="dicon"; b.setAttribute("role","listitem");
     b.setAttribute("aria-label","Open "+appLabel(a));
@@ -566,10 +529,6 @@ function renderIcons(){
   });
 }
 
-/* ---------------- Window manager ----------------
-   openApp() creates (or refocuses) a window; windows are
-   draggable by their titlebar (pointer events, so touch works),
-   minimizable to the taskbar, and focus-managed by z-index.   */
 var winOffset = 0;
 function openApp(id){
   if(state.openWins[id]){ focusWin(id); state.openWins[id].classList.remove("min"); refreshTaskbar(); return; }
@@ -649,9 +608,7 @@ function makeDraggable(win, handle){
     handle.addEventListener("pointerup", up);
   });
 }
-/* ================================================================
-   APP CONTENT RENDERERS — one function per desktop icon.
-   ================================================================ */
+
 function renderApp(id){
   switch(id){
     case "career": return vCareer();
@@ -665,6 +622,8 @@ function renderApp(id){
     case "work": return vWork();
     case "achievements": return vAchievements();
     case "printer": return vPrinter();
+    case "fax": return vFax();
+    case "howpc": return vHowPC();
   }
   return "<p>Application not found. Priscilla would have found it.</p>";
 }
@@ -674,6 +633,7 @@ function bindApp(id, w){
   if(id==="recycle") bindRecycle(w);
   if(id==="work") bindWork(w);
   if(id==="achievements") bindAch(w);
+  if(id==="fax") bindFax(w);
 }
 function afterOpen(id){
   if(id==="career") unlock("career");
@@ -685,7 +645,27 @@ function afterOpen(id){
   }
 }
 
-/* ---- My Career ---- */
+function vHowPC(){
+  return "<div class='notepad'>"+
+  "<p style='margin-top:0'><b>HOWTHISPCWORKS.TXT</b></p>"+
+  "<p>Just like a typewriter, except your errors can be corrected and you can now send fax-type messages called e-mail.</p>"+
+  "</div>";
+}
+
+function vFax(){
+  return "<h3>Fax.exe</h3>"+
+  "<p>Ready to transmit. Please insert one (1) page and a lot of patience.</p>"+
+  "<button type='button' class='btn primary' id='sendFax'>Send Fax</button>"+
+  "<p id='faxMsg' style='margin-top:10px;font-weight:700'></p>";
+}
+function bindFax(w){
+  var b = w.querySelector("#sendFax");
+  if(b) b.addEventListener("click", function(){
+    w.querySelector("#faxMsg").textContent = "Dialing… beeeep… screeeech… Transmission complete. (Please call to confirm that the fax was received.)";
+    toast("Fax.exe","Fax sent. Now call them to make sure they got it.");
+  });
+}
+
 function vCareer(){
   return "<h3>"+CONFIG.retiree+" — "+CONFIG.org+"</h3>"+
   "<p><span class='tag'>"+CONFIG.yearsLabel+"</span><span class='tag'>"+CONFIG.yearsCount+" of service</span><span class='tag'>U.S. Department of Justice</span></p>"+
@@ -702,7 +682,6 @@ function vCareer(){
   "<p><i>Personnel file note: 'See also: every system in this building, somehow.'</i></p>";
 }
 
-/* ---- Goodbyes.txt ---- */
 function vGoodbyes(){
   var readCount = Object.keys(state.readGoodbyes).length;
   var html = "<div class='notepad'><p style='margin-top:0'>GOODBYES.TXT — messages from the humans (no AI was allowed to write these).<br/>Read: "+readCount+" of "+GOODBYES.length+". Tap a message to mark it read.</p>";
@@ -726,7 +705,6 @@ function bindGoodbyes(w){
   });
 }
 
-/* ---- Memory Lane ---- */
 function vMemory(){
   var html = "<h3>Memory Lane — "+CONFIG.yearsCount+" in one scroll</h3><div class='tl'>";
   TIMELINE.forEach(function(t){
@@ -736,7 +714,6 @@ function vMemory(){
   return html+"</div><p><i>Photos: in this era of the simulation, memories are rendered in glorious 256 colors — exactly as the 90s intended.</i></p>";
 }
 
-/* ---- Recycle Bin ---- */
 function vRecycle(){
   return "<h3>Recycle Bin — deleting forever</h3><ul>"+
   "<li><b>alarm_clock.wav</b> — scheduled for 6:00 AM. It has been rescheduled to never.</li>"+
@@ -756,7 +733,6 @@ function bindRecycle(w){
   });
 }
 
-/* ---- Browser (changes by era) ---- */
 function vBrowser(){
   var e = era();
   var url = e.id==="95" ? "http://www.bjs.gov/" : "https://www.bjs.gov/";
@@ -776,7 +752,6 @@ function browserJoke(){
   }
 }
 
-/* ---- Email (changes by era) ---- */
 function vEmail(){
   var list = EMAILS[era().id];
   var html = "<div class='mail-wrap'><div class='mail-list' role='listbox' aria-label='Inbox'>";
@@ -811,11 +786,9 @@ function bindEmail(w){
       }
     });
   });
-  /* Mark the first message read on open for a friendly start */
   var first = w.querySelector("[data-mail='0']"); if(first) first.click();
 }
 
-/* ---- Technology Museum ---- */
 function vMuseum(){
   var m = MUSEUM[era().id];
   return "<h3>Now Exhibiting: "+m.obj+"</h3>"+
@@ -825,7 +798,6 @@ function vMuseum(){
   "<p style='color:#555;font-size:13px'>Use Time Travel to see the other artifacts: Fax Machine (1990s) → BlackBerry (2000s) → The Cloud (2010s) → AI Assistant (2020s). The gratitude is permanent; only the gadgets changed.</p>";
 }
 
-/* ---- Facilities Ticket System ---- */
 function vFacilities(){
   var rows = [
     {era:"95",tid:"#1994-001 · Filed 1994",txt:"Office too hot. The thermostat is decorative. It has always been decorative.",now:era().id==="95"},
@@ -842,7 +814,6 @@ function vFacilities(){
   return html;
 }
 
-/* ---- Work.exe crash ---- */
 function vWork(){
   return "<div style='text-align:center;padding:8px 4px'>"+
   "<div style='width:64px;height:64px;margin:0 auto 10px'>"+svgIcon("crash")+"</div>"+
@@ -863,7 +834,6 @@ function bindWork(w){
   });
 }
 
-/* ---- Achievement Center ---- */
 function medalSVG(){
   return '<svg viewBox="0 0 44 44" class="medal" aria-hidden="true"><circle cx="22" cy="26" r="12" fill="#f7c948" stroke="#d99a16" stroke-width="2.4"/><path d="M14 4l5 12M30 4l-5 12" stroke="#3d7bd9" stroke-width="5"/><path d="M22 20l1.8 3.8 4.2.6-3 3 .7 4.2L22 29.6l-3.7 2-.7-4.2-3-3 4.2-.6z" fill="#b97f10"/></svg>';
 }
@@ -877,9 +847,8 @@ function vAchievements(){
   });
   return html+"</div><p class='kbd-hint'>Badges live for this visit only — like mandatory training, they will happily be re-earned.</p>";
 }
-function bindAch(){ /* static content */ }
+function bindAch(){}
 
-/* ---- Printer ---- */
 function vPrinter(){
   var msgs = [
     "Status: PC LOAD LETTER. (It has said this since 1996. Nobody knows what it means. It prints anyway — for Priscilla.)",
@@ -888,10 +857,9 @@ function vPrinter(){
   ];
   var i = Math.min(state.printerClicks-1, 2);
   return "<h3>Printer — 8th Floor</h3><p>"+msgs[Math.max(i,0)]+"</p>"+
-  "<p style='font-size:13px;color:#555'>Times consulted this visit: "+state.printerClicks+". The printer is a running joke in every decade: toner, cloud, Wi-Fi — the jam abides. Click the desktop printer icon again… some legends say three visits earn a badge.</p>";
+  "<p style='font-size:13px;color:#555'>Times consulted this visit: "+state.printerClicks+". The printer is a running joke in every decade: toner, cloud, Wi-Fi — the jam abides. Close and open the printer again… some legends say three visits earn a badge.</p>";
 }
 
-/* ---------------- Achievements + toasts ---------------- */
 function unlock(id){
   if(state.unlocked[id]) return;
   state.unlocked[id]=true;
@@ -910,9 +878,7 @@ function toast(title, body){
   setTimeout(function(){ t.style.opacity="0"; t.style.transition="opacity .4s"; setTimeout(function(){ t.remove(); },420); }, 5200);
   while(box.children.length>3) box.firstChild.remove();
 }
-/* ================================================================
-   HELPER (Clippy → Office Cat → Robot → Sparkle)
-   ================================================================ */
+
 function renderHelper(){
   document.getElementById("helperName").textContent = era().helper;
   document.getElementById("helperAvatar").innerHTML = helperAvatarSVG();
@@ -926,9 +892,6 @@ document.getElementById("helperHide").addEventListener("click", function(){
   toast(era().helper, "Helper hidden. Priscilla never needed one either — she WAS one.");
 });
 
-/* ================================================================
-   TIME TRAVEL — decade upgrade sequence
-   ================================================================ */
 function timeTravel(){
   if(state.eraIdx >= ERAS.length-1){
     toast("Time Travel", "You're in the present day — the retirement era. The only direction left is forward, into weekends.");
@@ -953,7 +916,6 @@ function applyEra(idx){
   state.helperIdx = 0;
   renderIcons(); renderHelper();
   document.getElementById("startLbl").textContent = ERAS[idx].id==="10"||ERAS[idx].id==="11" ? "" : "Start";
-  /* Refresh any open era-dependent windows so apps "change" too */
   ["browser","email","museum","facilities"].forEach(function(id){
     var w = state.openWins[id];
     if(w){
@@ -961,26 +923,22 @@ function applyEra(idx){
       w.setAttribute("aria-label", w.querySelector(".ttl").textContent);
       w.querySelector(".winbody").innerHTML = renderApp(id);
       bindApp(id, w);
-      if(id==="email") afterOpenEmailNote();
     }
   });
   refreshTaskbar();
   toast(ERAS[idx].os+" — welcome to the "+ERAS[idx].label, ERAS[idx].notif);
+  if(idx===1) toast("New icons!", "Time Travel has added new files to the desktop: My Career, Goodbyes.txt, Memory Lane, and more.");
   if(Object.keys(state.erasVisited).length>=4) unlock("forms");
 }
-function afterOpenEmailNote(){ /* first email auto-marked in bindEmail */ }
 document.getElementById("ttBtn").addEventListener("click", timeTravel);
 
-/* ================================================================
-   START MENU + SHUTDOWN FINALE
-   ================================================================ */
 var startMenu = document.getElementById("startMenu");
 var startBtn = document.getElementById("startBtn");
 function buildStartMenu(){
   document.getElementById("smName").textContent = CONFIG.retiree;
   document.getElementById("smSub").textContent = CONFIG.org+" • "+CONFIG.yearsLabel+" • Now running: "+era().os;
   var nav = document.getElementById("smNav"); nav.innerHTML="";
-  APPS.forEach(function(a){
+  visibleApps().forEach(function(a){
     var b=document.createElement("button");
     b.type="button"; b.setAttribute("role","menuitem");
     b.innerHTML = '<span style="width:26px;height:26px;display:inline-grid;place-items:center">'+svgIcon(a.icon)+'</span> '+appLabel(a);
@@ -1033,9 +991,6 @@ document.getElementById("backToDesk").addEventListener("click", function(){
   document.getElementById("shutdownScr").classList.add("hidden");
 });
 
-/* ================================================================
-   CLOCK
-   ================================================================ */
 function tickClock(){
   var d = new Date();
   var hh = d.getHours(), mm = ("0"+d.getMinutes()).slice(-2);
@@ -1045,9 +1000,6 @@ function tickClock(){
 }
 setInterval(tickClock, 10000); tickClock();
 
-/* ================================================================
-   BOOT SEQUENCE
-   ================================================================ */
 var BOOT_LINES = [
   "Loading memories…",
   "Loading friendships…",
@@ -1061,7 +1013,7 @@ function finishBoot(){
   if(bootDone) return; bootDone=true;
   document.getElementById("boot").classList.add("hidden");
   document.getElementById("desktop").classList.remove("hidden");
-  toast("Welcome to "+era().os, "This is "+CONFIG.retiree+"'s desktop, "+CONFIG.yearsLabel+". Double-click nothing — single clicks work here; we've modernized that much. Try Time Travel in the taskbar.");
+  toast("Welcome to "+era().os, "This is "+CONFIG.retiree+"'s desktop, "+CONFIG.yearsLabel+". Single clicks work here; we've modernized that much. Try Time Travel in the taskbar.");
 }
 function runBoot(){
   var box=document.getElementById("bootLines"), fill=document.getElementById("bootFill");
@@ -1079,7 +1031,6 @@ function runBoot(){
 }
 document.getElementById("bootSkip").addEventListener("click", finishBoot);
 
-/* ---------------- Init ---------------- */
 renderIcons();
 renderHelper();
 buildStartMenu();
@@ -1087,4 +1038,3 @@ runBoot();
 </script>
 </body>
 </html>
-
