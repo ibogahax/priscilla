@@ -221,15 +221,15 @@ body[data-era="10"] #startBtn,body[data-era="11"] #startBtn{background:transpare
 <div id="boot" class="overlay" role="dialog" aria-label="Startup sequence">
   <div class="boot-box">
     <h1>Priscilla Fauntleroy's PC</h1>
-    <div class="sub">BJS/OS &mdash; Bureau of Justice Statistics Operating System</div>
+    <div class="sub">BJS/OS \&mdash; Bureau of Justice Statistics Operating System</div>
     <div id="bootLines" aria-live="polite"></div>
     <div class="boot-bar" aria-hidden="true"><i id="bootFill"></i></div>
-    <button id="bootSkip" type="button">Skip startup &rarr;</button>
+    <button id="bootSkip" type="button">Skip startup \&rarr;</button>
   </div>
 </div>
 
 <div id="upgrade" class="overlay hidden" role="dialog" aria-label="Upgrading">
-  <p class="big" id="upTitle">Upgrading&hellip;</p>
+  <p class="big" id="upTitle">Upgrading\&hellip;</p>
   <p class="small" id="upSub">Please do not turn off, Priscilla. PC is doing great.</p>
   <div class="up-bar"><i id="upFill"></i></div>
   <div class="pct" id="upPct">0%</div>
@@ -239,7 +239,7 @@ body[data-era="10"] #startBtn,body[data-era="11"] #startBtn{background:transpare
 <div id="shutdownScr" class="overlay hidden" role="dialog" aria-label="Shutdown">
   <div id="sdProgress" class="hidden" style="width:min(480px,88vw)">
     <p class="syslabel">SHUTTING DOWN</p>
-    <p id="sdStep" style="font-size:19px;min-height:28px">Preparing&hellip;</p>
+    <p id="sdStep" style="font-size:19px;min-height:28px">Preparing\&hellip;</p>
     <div class="up-bar" style="width:100%"><i id="sdFill"></i></div>
   </div>
   <div id="sdFinal" class="hidden">
@@ -249,8 +249,8 @@ body[data-era="10"] #startBtn,body[data-era="11"] #startBtn{background:transpare
     <p class="mission">Mission Status: COMPLETE</p>
     <p>It is now safe to enjoy retirement.</p>
     <div class="credits">
-      Credits &mdash; Produced with love by your coworkers at the Bureau of Justice Statistics.<br/>
-      Starring: Priscilla (1985&ndash;2026) &bull; Featuring: one thermostat, still unresolved since 1994.<br/>
+      Credits \&mdash; Produced with love by your coworkers at the Bureau of Justice Statistics.<br/>
+      Starring: Priscilla (1985\&ndash;2026) \&bull; Featuring: one thermostat, still unresolved since 1994.<br/>
       No printers were fixed in the making of this tribute.
     </div>
     <p class="q">Would you like to restart?</p>
@@ -282,17 +282,17 @@ body[data-era="10"] #startBtn,body[data-era="11"] #startBtn{background:transpare
   <div id="toasts" aria-live="polite"></div>
 
   <div id="startMenu" class="hidden" role="menu" aria-label="Start menu">
-    <div class="sm-head"><b id="smName">Priscilla</b><span id="smSub">Bureau of Justice Statistics &bull; 1985&ndash;2026</span></div>
+    <div class="sm-head"><b id="smName">Priscilla</b><span id="smSub">Bureau of Justice Statistics \&bull; 1985\&ndash;2026</span></div>
     <nav id="smNav"></nav>
     <div class="sm-foot">
-      <button type="button" id="shutdownBtn">&#x23FB; Shut Down&hellip;</button>
+      <button type="button" id="shutdownBtn">\&#x23FB; Shut Down\&hellip;</button>
     </div>
   </div>
 
   <div id="taskbar">
-    <button id="startBtn" type="button" aria-haspopup="true" aria-expanded="false">&#x229E; <span id="startLbl">Start</span></button>
+    <button id="startBtn" type="button" aria-haspopup="true" aria-expanded="false">\&#x229E; <span id="startLbl">Start</span></button>
     <div id="taskBtns" aria-label="Open windows"></div>
-    <button id="ttBtn" type="button" title="Travel to the next decade">&#x1F552; Time Travel</button>
+    <button id="ttBtn" type="button" title="Travel to the next decade">\&#x1F552; Time Travel</button>
     <div id="clock" aria-label="Clock"><div id="clockTime">--:--</div><div class="cdate" id="clockDate"></div></div>
   </div>
 </div>
@@ -391,6 +391,8 @@ var EMAILS = {
  {from:"MFA System",date:"Jun 2021",subj:"Your code expired",body:"Your verification code expired 0.4 seconds before you typed it. A new code has been sent to a device you left in another room, in another building, in another life.\n\nPriscilla has walked half the office through MFA setup, patiently, one authenticator at a time. The other half is scheduled. She made a sign-up sheet. Of course she did.",tag:"password"},
  {from:"Hybrid Schedule Working Group",date:"Mar 2022",subj:"Schedule v27 FINAL (use this one)",body:"Attached: the hybrid schedule, version 27, marked FINAL, superseding FINAL v26 and FINAL_FINAL v25.\n\nPriscilla keeps the version that is actually correct. It has no number. It needs none. It is simply 'Priscilla's copy.'"},
  {from:"Reply All, But Worse",date:"Oct 2022",subj:"RE: Please stop replying all",body:"The thread now includes: 480 people, 12 reaction emojis, one GIF of a waving cat, and a sub-thread planning the reply-all intervention.\n\nPriscilla closed it with one calm message and a link to the correct distribution list. The cat GIF remains. Some art must be preserved.",tag:"replyall"},
+ {from:"All Staff",date:"May 2023",subj:"RE: RE: RE: The new Teams background",body:"Someone has replied to everyone about the new Teams background. Three people have replied to that reply. Nobody knows which background is final. Priscilla has sent the correct link. The thread continues.",tag:"replyall"},
+ {from:"Calendar Committee",date:"Nov 2024",subj:"RE: RE: RE: RE: Friday farewell planning",body:"The farewell planning thread has reached 186 replies. Half the office has replied-all to say they cannot attend. Priscilla has quietly circulated the correct invitation and attendee list.",tag:"replyall"},
  {from:"Copilot",date:"May 2023",subj:"Meeting summary (auto-generated)",body:"Summary: The meeting discussed discussion. Action items were itemized. Next steps stepped.\n\nAttendance note: Priscilla was not in this meeting, yet the summary's only clear sentence is a quote of hers from the agenda she wrote beforehand. The AI has learned from the best."},
  {from:"Notifications",date:"Feb 2024",subj:"You have 4,096 unread notifications",body:"Teams: 1,204. Email: 2,310. Calendar: 300. A printer: 1 (it is still jammed; it is also somehow on the Wi-Fi now).\n\nPriscilla's notifications are at zero. Not because she ignores them — because she answers them. All of them. For forty years."},
  {from:"Training Office",date:"Sep 2024",subj:"Mandatory training: now in VR",body:"This year's mandatory training takes place in virtual reality. The headset requires an update. The update requires the training.\n\nPriscilla completed it, wrote the plain-language guide, and trained her unit on it — as she once trained them on publication layout, and before that, on everything else."},
@@ -425,7 +427,7 @@ var ACHIEVEMENTS = [
   {id:"pioneer",icon:"trophy",name:"Website Pioneer",desc:"One of four pioneers who got the BJS website up and running."},
   {id:"aag",icon:"trophy",name:"AAG Award",desc:"Assistant Attorney General Award — 1997."},
   {id:"career",icon:"trophy",name:"Keeper of Institutional Knowledge",desc:"Open My Career. She knows where everything is — including this badge."},
-  {id:"y2k",icon:"floppy",name:"Y2K Veteran",desc:"Open the 1990s browser. The world didn't end. You're welcome."},
+  {id:"y2k",icon:"floppy",name:"Y2K Veteran",desc:"Open the browser in the 1990s or 2020s. The world didn't end. You're welcome."},
   {id:"replyall",icon:"mail",name:"Reply All Survivor",desc:"Read 3 reply-all emails across the decades. It gets worse. So does your courage."},
   {id:"historian",icon:"book",name:"Office Historian",desc:"HIDDEN: Read every message in Goodbyes.txt."},
   {id:"printer",icon:"printer",name:"Printer Whisperer",desc:"HIDDEN: Open the desktop printer 3 times. It only ever listened to her."}
@@ -518,7 +520,7 @@ var ERA_APPS = {
   "95": ["browser","email","fax","printer","howpc","recycle","achievements"],
   "xp": ["email","recycle","career","memory","museum"],
   "10": ["browser","email","career","memory","museum","facilities","printer","notepad","paint","achievements"],
-  "11": ["browser","email","career","memory","museum","goodbyes","facilities","work","notepad","paint","achievements","recycle"]
+  "11": ["browser","email","career","memory","museum","goodbyes","facilities","work","printer","notepad","paint","achievements","recycle"]
 };
 function appById(id){
   for(var i=0;i<APPS.length;i++){ if(APPS[i].id===id) return APPS[i]; }
@@ -576,9 +578,9 @@ function openApp(id){
   w.style.zIndex = ++state.zTop;
   w.innerHTML =
     '<div class="titlebar"><span class="ttl">'+appTitle(a)+'</span>'+
-    '<button type="button" class="minbtn" aria-label="Minimize">&#8211;</button>'+
-    '<button type="button" class="maxbtn" aria-label="Maximize / restore">&#9633;</button>'+
-    '<button type="button" class="closebtn" aria-label="Close">&#10005;</button></div>'+
+    '<button type="button" class="minbtn" aria-label="Minimize">\&#8211;</button>'+
+    '<button type="button" class="maxbtn" aria-label="Maximize / restore">\&#9633;</button>'+
+    '<button type="button" class="closebtn" aria-label="Close">\&#10005;</button></div>'+
     '<div class="winbody"></div>';
   layer.appendChild(w);
   state.openWins[id]=w;
@@ -669,8 +671,7 @@ function bindApp(id, w){
 }
 function afterOpen(id){
   if(id==="career") unlock("career");
-  if(id==="memory") unlock("meetings");
-  if(id==="browser" && era().id==="95") unlock("y2k");
+  if(id==="browser" && (era().id==="95" || era().id==="11")) unlock("y2k");
   if(id==="printer"){
     state.printerClicks++;
     if(state.printerClicks>=3) unlock("printer");
@@ -769,9 +770,9 @@ function vCareer(){
   "<p>If you've ever used the BJS website, read a beautifully laid-out publication, joined a webinar that actually worked, or found the file everyone else had lost — you've met Priscilla's work.</p>"+
   "<h4>Roles she carried</h4><ul>"+
   "<li>Web Content Management</li><li>Marketing Strategist</li><li>Online Publications Designer</li>"+
-  "<li>Communications / Digital Strategist</li><li>SharePoint &amp; Taxonomy Management</li><li>User Experience</li>"+
+  "<li>Communications / Digital Strategist</li><li>SharePoint \&amp; Taxonomy Management</li><li>User Experience</li>"+
   "<li>Drupal Certified</li><li>Contracting Officer's Representative (FAC-COR)</li><li>508 Specialist</li></ul>"+
-  "<h4>Groups she powered</h4><p>Communication Working Group &bull; Taxonomy &bull; OJP-Strategic Communication &bull; OJP-OAAM Monitoring &bull; JMD-OCIO-DOJ-CS Community of Practice &bull; BJS Web Strategy Working</p>"+
+  "<h4>Groups she powered</h4><p>Communication Working Group \&bull; Taxonomy \&bull; OJP-Strategic Communication \&bull; OJP-OAAM Monitoring \&bull; JMD-OCIO-DOJ-CS Community of Practice \&bull; BJS Web Strategy Working</p>"+
   "<h4>Honors</h4><ul>"+
   "<li>Employee of the Month — January 1991</li><li>AAG Award — 1997</li><li>AAG Award — 2015 (as part of a group)</li>"+
   "<li>Award as one of the 4 pioneers who got the BJS website up and running</li>"+
@@ -832,7 +833,7 @@ function bindRecycle(w){
 
 function vBrowser(){
   var e = era();
-  var url = e.id==="95" ? "http://www.bjs.gov/" : "https://www.bjs.gov/";
+  var url = e.id==="95" ? "[http://www.bjs.gov/](http://www.bjs.gov/)" : "[https://www.bjs.gov/](https://www.bjs.gov/)";
   return "<div class='browser-bar'><input type='text' value='"+url+"' aria-label='Address' readonly/>"+
   "<button type='button' class='btn' id='bGo'>Go</button></div>"+
   "<div class='browser-page'><div class='bp-head' style='background:linear-gradient(120deg,#123a6d,#2a6f97)'><b style='font-size:19px'>Bureau of Justice Statistics</b><br/><span style='font-size:13px;opacity:.9'>The website Priscilla helped pioneer — still running, like everything she touched.</span></div>"+
@@ -864,7 +865,7 @@ function vEmail(){
 }
 function mailBody(i){
   var m = EMAILS[era().id][i];
-  return "<h4>"+m.subj+"</h4><div class='meta'>From: "+m.from+" &bull; "+m.date+" &bull; via "+era().email+"</div>"+
+  return "<h4>"+m.subj+"</h4><div class='meta'>From: "+m.from+" \&bull; "+m.date+" \&bull; via "+era().email+"</div>"+
     m.body.split("\n").filter(function(p){ return p.trim()!==""; }).map(function(p){ return "<p>"+p+"</p>"; }).join("");
 }
 function bindEmail(w){
@@ -879,7 +880,6 @@ function bindEmail(w){
         state.readEmails[key]=true;
         var dot = btn.querySelector(".unreadot"); if(dot) dot.remove();
         if(m.tag==="replyall"){ state.replyAllRead++; if(state.replyAllRead>=3) unlock("replyall"); }
-        if(m.tag==="password"){ state.passwordRead++; if(state.passwordRead>=2) unlock("password"); }
       }
     });
   });
@@ -935,7 +935,7 @@ function medalSVG(){
   return '<svg viewBox="0 0 44 44" class="medal" aria-hidden="true"><circle cx="22" cy="26" r="12" fill="#f7c948" stroke="#d99a16" stroke-width="2.4"/><path d="M14 4l5 12M30 4l-5 12" stroke="#3d7bd9" stroke-width="5"/><path d="M22 20l1.8 3.8 4.2.6-3 3 .7 4.2L22 29.6l-3.7 2-.7-4.2-3-3 4.2-.6z" fill="#b97f10"/></svg>';
 }
 function vAchievements(){
-  var n = Object.keys(state.unlocked).length;
+  var n = ACHIEVEMENTS.filter(function(a){ return !!state.unlocked[a.id]; }).length;
   var html = "<h3>Achievement Center — "+n+" of "+ACHIEVEMENTS.length+" unlocked</h3><div class='ach-grid'>";
   ACHIEVEMENTS.forEach(function(a){
     var un = state.unlocked[a.id];
@@ -1027,7 +1027,6 @@ function applyEra(idx){
   if(idx===1) toast("New icons!", "Time Travel has updated the desktop: My Career, Memory Lane, and the Tech Museum have arrived.");
   if(idx===2) toast("New icons!", "Time Travel has updated the desktop: Facilities Tickets, the 8th Floor Printer, Notepad, Paint, and the Achievement Center have arrived.");
   if(idx===3) toast("New icons!", "Time Travel has updated the desktop: Goodbyes.txt, Work.exe, and the Recycle Bin have arrived.");
-  if(Object.keys(state.erasVisited).length>=4) unlock("forms");
 }
 document.getElementById("ttBtn").addEventListener("click", timeTravel);
 
